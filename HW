@@ -1,0 +1,38 @@
+import pgzrun
+import random
+
+
+TITLE = "Good shot"
+WIDTH = 500
+HEIGHT = 500
+y  = (0,0,0)
+
+message = ""
+alien = Actor('alien.png')
+
+def place_alien():
+    alien.x = (100)
+    alien.y = (200)
+
+
+
+def draw():
+    screen.clear()
+    screen.fill(y)
+    alien.draw()
+   
+    
+    screen.draw.text(message, center = (400, 10), fontsize = 30)
+
+def on_mouse_down(pos):
+    global message
+    global y
+    if alien.collidepoint(pos):
+        place_alien()
+        y = (random.randint(0,225),random.randint(0,225),random.randint(0,225))
+        
+        message = "Good Shot"
+    else:
+        message = "You missed"
+place_alien()
+pgzrun.go()
